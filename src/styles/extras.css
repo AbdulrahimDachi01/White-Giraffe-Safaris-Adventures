@@ -1,0 +1,20 @@
+/* stadium galleries, privacy image, receipt QR/PDF */
+.stad-sec{padding:72px 28px;background:#FBF7EE;}
+.stad-in{max-width:1200px;margin:0 auto;}
+.stad-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C3D2E;font-weight:600;margin:0 0 10px;}
+.stad-sec h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1.1;color:#5C3D2E;margin:0 0 12px;}
+.stad-lead{color:#7A6657;max-width:680px;margin:0 0 28px;line-height:1.6;}
+.stad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+.stad-photo{position:relative;margin:0;height:260px;border-radius:20px;background-size:cover;background-position:center;background-repeat:no-repeat;overflow:hidden;box-shadow:0 18px 40px -26px rgba(92,61,46,.55);}
+.stad-photo.contain{background-size:contain;background-color:#fff;}
+.stad-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(62,42,31,.85);color:#F5EFE0;padding:9px 14px;border-radius:12px;font-size:13px;line-height:1.4;}
+.afcon-gal-5{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.afcon-gal-5 .afcon-photo{height:260px;}
+.pol-img{max-width:1100px;margin:0 auto 40px;padding:0 28px;}
+.pol-img img{display:block;width:100%;height:auto;border-radius:20px;}
+.r-qr img{width:240px;height:240px;}
+@media print{.receipt,.r-qr{break-inside:avoid;page-break-inside:avoid;}.r-qr img{width:220px;height:220px;}}
+
+/* Privacy hero: photo background with a dark green veil */
+.pol-hero{position:relative;text-align:center;color:#FFFFFF;padding:120px 24px 96px;overflow:hidden;background-size:cover;background-position:center;}
+.pol-hero::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:2px;background:#D4B26A;}

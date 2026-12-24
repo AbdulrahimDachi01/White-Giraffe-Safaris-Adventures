@@ -1,0 +1,1 @@
+(function(){var b=document.querySelectorAll('.filters button');var items=document.querySelectorAll('[data-cat]');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){y.classList.toggle('on',y===x)});items.forEach(function(el){el.hidden=(f!=='all'&&el.getAttribute('data-cat')!==f)});});});})();
