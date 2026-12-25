@@ -360,6 +360,7 @@ footer a,footer a:hover,footer a:focus{text-decoration:none!important;border-bot
   width: min(210px, 24vw);
   height: auto;
   max-height: calc(var(--site-header-height) - 10px);
+  filter: brightness(0) invert(1);
   object-fit: contain;
 }
 .site-nav { margin-left: auto; }
