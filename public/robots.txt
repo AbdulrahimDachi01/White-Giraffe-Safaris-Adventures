@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whitegiraffesafarisadventures.com/sitemap.xml
+Sitemap: https://www.whitegiraffesafarisadventures.com/sitemap.xml
