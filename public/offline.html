@@ -1,39 +1,234 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>You are offline | White Giraffe Safaris &amp; Adventures</title>
-<meta name="theme-color" content="#2B2B2B">
-<style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:#2B2B2B;color:#F5EFE0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center}
-main{max-width:520px}
-img{width:200px;height:auto;margin-bottom:28px}
-.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#89CFF0;margin:0 0 12px}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:600;line-height:1.1;margin:0 0 14px}
-p{color:rgba(255,255,255,.82);line-height:1.6;margin:0 0 14px}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.b{display:inline-block;font:inherit;font-weight:600;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
-.p{background:#5C3D2E;color:#F5EFE0}
-.g{border:1px solid rgba(255,255,255,.35);color:#FFFFFF}
-.note{font-size:14px;color:rgba(255,255,255,.65);margin-top:28px}
-.note a{color:#89CFF0}
-</style>
-</head>
-<body>
-<main>
-  <img src="/assets/logo.png" alt="White Giraffe Safaris and Adventures">
-  <p class="k">You are offline</p>
-  <h1>No internet connection</h1>
-  <p>This page is not saved on your device yet. Pages you have already opened are still available. Reconnect to the internet and try again.</p>
-  <div class="btns">
-    <button class="b p" type="button" onclick="location.reload()">Try again</button>
-    <a class="b g" href="/">Go to home</a>
-  </div>
-  <p class="note">Need help once you are back online? WhatsApp <a href="https://wa.me/255693067599">+255 693 067 599</a> or email <a href="mailto:whitegirraffesafaris@gmail.com">whitegirraffesafaris@gmail.com</a>.</p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#242424">
+    <meta name="robots" content="noindex">
+    <title>You are offline | White Giraffe Safaris &amp; Adventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #242424;
+        color: #FFFFFF;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * { box-sizing: border-box; }
+      html, body { min-width: 320px; min-height: 100%; margin: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 36px 20px;
+        background: radial-gradient(ellipse at 50% 20%, #303030 0, #242424 58%);
+      }
+      main { width: min(100%, 640px); text-align: center; }
+      .logo {
+        display: block;
+        width: min(360px, 82vw);
+        height: auto;
+        margin: 0 auto 38px;
+        filter: brightness(0) invert(1);
+      }
+      .brand {
+        margin: 0 0 24px;
+        color: rgba(255,255,255,.76);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .2em;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 22px;
+        color: #89CFF0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      .status::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+        box-shadow: 0 0 14px rgba(137,207,240,.65);
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(38px, 8vw, 62px);
+        font-weight: 500;
+        letter-spacing: .035em;
+        line-height: .98;
+      }
+      .description {
+        max-width: 540px;
+        margin: 0 auto;
+        color: rgba(255,255,255,.72);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .button {
+        min-width: 156px;
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 22px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        color: #FFFFFF;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .button:hover { transform: translateY(-1px); }
+      .button:focus-visible, .support a:focus-visible {
+        outline: 2px solid #89CFF0;
+        outline-offset: 4px;
+      }
+      .primary { background: #8B6337; }
+      .primary:hover { background: #A87942; }
+      .secondary { border-color: rgba(255,255,255,.26); background: transparent; }
+      .secondary:hover { border-color: rgba(255,255,255,.58); }
+      .spinner {
+        width: 14px;
+        height: 14px;
+        display: none;
+        border: 2px solid rgba(255,255,255,.4);
+        border-top-color: #FFFFFF;
+        border-radius: 50%;
+        animation: spin .7s linear infinite;
+      }
+      .primary.is-checking .spinner { display: inline-block; }
+      .primary:disabled { cursor: wait; opacity: .8; }
+      .retry-status {
+        min-height: 22px;
+        margin: 12px 0 0;
+        color: #89CFF0;
+        font-size: 12px;
+      }
+      .support {
+        margin: 40px 0 0;
+        color: rgba(255,255,255,.62);
+        font-size: 13px;
+        line-height: 1.9;
+      }
+      .support a { color: #FFFFFF; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+      .support a:hover { color: #89CFF0; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (max-width: 480px) {
+        body { padding: 28px 20px; }
+        .logo { margin-bottom: 30px; }
+        .actions { flex-direction: column; align-items: stretch; margin-top: 26px; }
+        .button { width: 100%; }
+        .support { margin-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/assets/logo.png" alt="White Giraffe Safaris and Adventures">
+      <p class="brand">WHITE GIRAFFE SAFARIS &amp; ADVENTURES</p>
+      <p class="status">You are offline</p>
+      <h1>NO INTERNET<br>CONNECTION</h1>
+      <p class="description">This page is not saved on your device yet. Pages you have already opened are still available. Reconnect to the internet and try again.</p>
+      <div class="actions">
+        <button class="button primary" id="retry" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="retry-label">TRY AGAIN</span>
+        </button>
+        <a class="button secondary" href="/">GO TO HOME</a>
+      </div>
+      <p class="retry-status" id="retry-status" role="status" aria-live="polite"></p>
+      <p class="support">Need help once you are back online?<br>
+        WhatsApp: <a href="https://wa.me/255693067599" target="_blank" rel="noopener">+255 693 067 599</a><br>
+        Email: <a href="mailto:whitegiraffesafaris@gmail.com">whitegiraffesafaris@gmail.com</a>
+      </p>
+    </main>
+    <script>
+      const RETURN_KEY = "wg-offline-return-to";
+      const retryButton = document.getElementById("retry");
+      const retryLabel = document.getElementById("retry-label");
+      const retryStatus = document.getElementById("retry-status");
+      let retryTarget = "/";
+
+      try {
+        const savedTarget = sessionStorage.getItem(RETURN_KEY);
+        if (savedTarget) sessionStorage.removeItem(RETURN_KEY);
+        const currentTarget = location.pathname === "/offline.html"
+          ? savedTarget || "/"
+          : `${location.pathname}${location.search}${location.hash}`;
+        const targetUrl = new URL(currentTarget, location.origin);
+        if (targetUrl.origin === location.origin && targetUrl.pathname !== "/offline.html") {
+          retryTarget = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
+        }
+      } catch (error) {
+        console.warn("Could not restore the requested page from this tab.", error);
+      }
+
+      window.addEventListener("online", () => {
+        retryStatus.textContent = "Connection restored. Select TRY AGAIN to continue.";
+      });
+      window.addEventListener("offline", () => {
+        retryStatus.textContent = "No connection detected. Your requested page has not been reloaded.";
+      });
+
+      retryButton.addEventListener("click", async () => {
+        if (retryButton.disabled) return;
+
+        retryButton.disabled = true;
+        retryButton.classList.add("is-checking");
+        retryLabel.textContent = "CHECKING...";
+        retryStatus.textContent = "Checking whether the website can be reached...";
+
+        try {
+          const probeUrl = new URL("/", location.origin);
+          probeUrl.searchParams.set("__wg_connectivity_check", String(Date.now()));
+          const response = await fetch(probeUrl, {
+            cache: "no-store",
+            headers: { "x-wg-connectivity-check": "1" },
+          });
+          if (!response.ok) throw new Error(`Website check returned status ${response.status}.`);
+          location.replace(retryTarget);
+        } catch (error) {
+          console.info("The website is still unreachable.", error);
+          retryStatus.textContent = "Still offline. Check your connection and try again.";
+          retryButton.disabled = false;
+          retryButton.classList.remove("is-checking");
+          retryLabel.textContent = "TRY AGAIN";
+        }
+      });
+
+      if (!navigator.onLine) {
+        retryStatus.textContent = "Your device reports no connection. Try again when ready.";
+      }
+    </script>
+  </body>
 </html>

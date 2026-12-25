@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/sw.js",
+      "source": "/service-worker.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -28,6 +28,15 @@
         {
           "key": "Service-Worker-Allowed",
           "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/vite-manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },

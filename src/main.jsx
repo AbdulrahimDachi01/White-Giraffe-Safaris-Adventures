@@ -11,9 +11,39 @@ window.wgMakeQR = (text, el) => {
     .catch(() => {});
 };
 
+const OFFLINE_RETURN_KEY = "wg-offline-return-to";
+let wasOnline = navigator.onLine;
+
+document.documentElement.dataset.connection = navigator.onLine ? "online" : "offline";
+
+window.addEventListener("offline", () => {
+  document.documentElement.dataset.connection = "offline";
+  if (!wasOnline) return;
+  wasOnline = false;
+  if (window.location.pathname === "/offline.html") return;
+
+  try {
+    sessionStorage.setItem(
+      OFFLINE_RETURN_KEY,
+      `${window.location.pathname}${window.location.search}${window.location.hash}`,
+    );
+  } catch (error) {
+    console.warn("Could not preserve the current page for offline retry.", error);
+  }
+
+  window.location.replace("/offline.html");
+});
+
+window.addEventListener("online", () => {
+  wasOnline = true;
+  document.documentElement.dataset.connection = "online";
+});
+
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker
+      .register("/service-worker.js", { scope: "/" })
+      .catch((error) => console.error("Service worker registration failed.", error));
   });
 }
 import { lazy, Suspense } from "react";
