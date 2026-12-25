@@ -19,7 +19,7 @@ export default function Layout({ children }) {
     }
   };
   return (
-    <div onClick={onClick}>
+    <div className="site-shell" onClick={onClick}>
       <Header />
       {children}
       <FloatingWhatsApp />
